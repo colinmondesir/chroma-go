@@ -1,6 +1,10 @@
-// Start Chromadb
+## Start Chromadb
 
- % chroma run --path /Users/colinmondesir/db_path find /Applications ~ /opt/homebrew /usr/local /Library \( -iname "libonnxruntime*" -o -iname "onnxruntime*.node" -o -iname "onnxruntime_pybind11_state*.so" \) 2>/dev/null
+ % chroma run --path /Users/colinmondesir/db_path 
+ 
+## Findout where the ONNXRUNTIME Libraries are located
+
+ find /Applications ~ /opt/homebrew /usr/local /Library \( -iname "libonnxruntime*" -o -iname "onnxruntime*.node" -o -iname "onnxruntime_pybind11_state*.so" \) 2>/dev/null
 /Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Libraries/libonnxruntime.1.13.1.dylib
 /Applications/DaVinci Resolve/DaVinci Remote Monitor.app/Contents/Libraries/libonnxruntime.1.13.1.dylib
 /Users/colinmondesir/.vscode/extensions/continue.continue-2.0.0-darwin-arm64/bin/napi-v3/darwin/x64/libonnxruntime.1.14.0.dylib
@@ -25,12 +29,11 @@
 /opt/homebrew/Cellar/onnxruntime/1.32.0/lib/libonnxruntime.1.dylib
 
 
-
+## set the path to the ONNXRUNTIME library
+export CHROMAGO_ONNX_RUNTIME_PATH="/opt/homebrew/Cellar/onnxruntime/1.32.0/lib/libonnxruntime.1.32.0.dylib"
 
 Key Environment Variables
 You can control how chroma-go locates or downloads the ONNX Runtime binary using these environment variables: [1]
 CHROMAGO_ONNX_RUNTIME_PATH. Set this to the absolute path of a local ONNX Runtime library file (e.g., /usr/local/lib/libonnxruntime.so) to skip auto-downloading and use your own binary.
 CHROMAGO_ONNX_RUNTIME_VERSION. Overrides the specific ONNX Runtime version downloaded during auto-bootstrap.
 GITHUB_TOKEN / GH_TOKEN. Optional token to avoid GitHub API rate limits when chroma-go resolves checksums during ONNX bootstrap. [1]
-
-export CHROMAGO_ONNX_RUNTIME_PATH="/opt/homebrew/Cellar/onnxruntime/1.32.0/lib/libonnxruntime.1.32.0.dylib"
