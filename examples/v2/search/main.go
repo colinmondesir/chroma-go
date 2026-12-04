@@ -16,7 +16,6 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"os"
 
 	chroma "github.com/amikos-tech/chroma-go/pkg/api/v2"
 	"github.com/amikos-tech/chroma-go/pkg/embeddings"
@@ -24,18 +23,18 @@ import (
 
 func main() {
 	// Get credentials from environment
-	apiKey := os.Getenv("CHROMA_CLOUD_API_KEY")
-	tenant := os.Getenv("CHROMA_CLOUD_TENANT")
-	database := os.Getenv("CHROMA_CLOUD_DATABASE")
+	//	apiKey := os.Getenv("CHROMA_CLOUD_API_KEY")
+	//	tenant := os.Getenv("CHROMA_CLOUD_TENANT")
+	//	database := os.Getenv("CHROMA_CLOUD_DATABASE")
 
-	if apiKey == "" || tenant == "" || database == "" {
-		log.Fatal("Set CHROMA_CLOUD_API_KEY, CHROMA_CLOUD_TENANT, CHROMA_CLOUD_DATABASE")
-	}
+	//	if apiKey == "" || tenant == "" || database == "" {
+	//		log.Fatal("Set CHROMA_CLOUD_API_KEY, CHROMA_CLOUD_TENANT, CHROMA_CLOUD_DATABASE")
+	//	}
 
 	// Create cloud client
 	client, err := chroma.NewHTTPClient(
-		chroma.WithCloudAPIKey(apiKey),
-		chroma.WithDatabaseAndTenant(tenant, database),
+	//		chroma.WithCloudAPIKey(apiKey),
+	//		chroma.WithDatabaseAndTenant(tenant, database),
 	)
 	if err != nil {
 		log.Fatalf("Error creating client: %v", err)
@@ -78,10 +77,10 @@ func main() {
 	paginatedSearch(ctx, col)
 
 	// Cleanup
-	err = client.DeleteCollection(ctx, "search-demo")
-	if err != nil {
-		log.Printf("Error deleting collection: %v", err)
-	}
+	//	err = client.DeleteCollection(ctx, "search-demo")
+	//	if err != nil {
+	//		log.Printf("Error deleting collection: %v", err)
+	//	}
 }
 
 func setupSampleData(ctx context.Context, col chroma.Collection) error {
