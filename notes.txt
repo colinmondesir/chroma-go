@@ -1,7 +1,9 @@
 ## Start Chromadb
 
  % chroma run --path /Users/colinmondesir/db_path 
- 
+ $ chroma run --path /home/cmondesir/db_path
+
+
 ## Findout where the ONNXRUNTIME Libraries are located
 
  find /Applications ~ /opt/homebrew /usr/local /Library \( -iname "libonnxruntime*" -o -iname "onnxruntime*.node" -o -iname "onnxruntime_pybind11_state*.so" \) 2>/dev/null
@@ -31,6 +33,8 @@
 
 ## set the path to the ONNXRUNTIME library
 export CHROMAGO_ONNX_RUNTIME_PATH="/opt/homebrew/Cellar/onnxruntime/1.32.0/lib/libonnxruntime.1.32.0.dylib"
+export CHROMAGO_ONNX_RUNTIME_PATH="/home/cmondesir/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime.so.1.32.0"
+
 
 Key Environment Variables
 You can control how chroma-go locates or downloads the ONNX Runtime binary using these environment variables: [1]
