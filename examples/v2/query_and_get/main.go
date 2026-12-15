@@ -16,14 +16,14 @@ func main() {
 
 	ctx := context.Background()
 
-	collection, err := client.GetOrCreateCollection(ctx, "my_collection")
+	collection, err := client.GetOrCreateCollection(ctx, "artemis")
 	if err != nil {
 		log.Fatalf("Error getting or creatingcollection: %v", err)
 	}
 
 	// Query with text - Chroma embeds the query for you
 	results, err := collection.Query(ctx,
-		v2.WithQueryTexts("thus spake zarathustra", "the oracle speaks"),
+		v2.WithQueryTexts("durable messages", "persistent client"),
 	)
 	if err != nil {
 		log.Fatalf("Error querying: %v", err)
